@@ -9,7 +9,7 @@ Code.
   its project's, else the global default. Subscription is the default.
 - **A pill in the composer** that shows whether the thread bills your
   subscription or a named key, and where that choice comes from.
-- A settings page for keys and defaults, and a `bb claude-auth` command to read
+- A settings page for keys and defaults, and a `bb claude-auth-mode` command to read
   and change the choice.
 
 ## How it works
@@ -36,6 +36,6 @@ proxy, and stops working when the key is deleted.
 
 ## Requirements
 
-BB 0.50.1 or later. The package ID is `bb-plugin-claude-auth`; BB runs it as
-`claude-auth`. Not yet released; for installation and release status, see the
-[project README](https://github.com/ysskrishna/bb-plugin-claude-auth#readme).
+BB 0.50.1 or later. The package ID is `bb-plugin-claude-auth-mode`; BB runs it as
+`claude-auth-mode`. Not yet released; for installation and release status, see the
+[project README](https://github.com/ysskrishna/bb-plugin-claude-auth-mode#readme).
