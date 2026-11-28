@@ -11,11 +11,11 @@ const KeyNameSchema = z
   .max(40)
   .regex(/^[A-Za-z0-9_-]+$/);
 const NamedKeySchema = z.object({ id: z.string(), name: KeyNameSchema, source: KeySourceSchema });
-const ChoiceSchema = z.discriminatedUnion("kind", [
+export const ChoiceSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("subscription") }),
   z.object({ kind: z.literal("key"), keyId: z.string() }),
 ]);
-const StateSchema = z.object({
+export const StateSchema = z.object({
   keys: z.array(NamedKeySchema),
   global: ChoiceSchema,
   projects: z.record(z.string(), ChoiceSchema),
@@ -48,9 +48,10 @@ function keepChoices(state: State, keep: (choice: Choice) => boolean): State {
   };
 }
 
-export function parseState(raw: unknown): State {
+/** The stored state, or null when the row is not a valid current-version state. */
+export function parseState(raw: unknown): State | null {
   const parsed = StoredSchema.safeParse(raw);
-  if (!parsed.success) return emptyState();
+  if (!parsed.success) return null;
   const { state } = parsed.data;
   const ids = new Set(state.keys.map((key) => key.id));
   return keepChoices(state, (choice) => choice.kind !== "key" || ids.has(choice.keyId));

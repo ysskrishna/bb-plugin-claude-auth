@@ -50,19 +50,19 @@ describe("parseState and serializeState", () => {
     expect(parseState(serializeState(state))).toEqual(state);
   });
 
-  it("returns an empty state for invalid input", () => {
+  it("returns null for invalid input", () => {
     for (const raw of [null, undefined, "x", 3, {}, { version: 1 }, { version: 1, state: { keys: "no" } }]) {
-      expect(parseState(raw)).toEqual(emptyState());
+      expect(parseState(raw)).toBeNull();
     }
   });
 
-  it("returns an empty state for an unknown version", () => {
-    expect(parseState({ version: 2, state: fullState() })).toEqual(emptyState());
+  it("returns null for an unknown version", () => {
+    expect(parseState({ version: 2, state: fullState() })).toBeNull();
   });
 
   it("rejects stored keys with an invalid name", () => {
     const state = { ...emptyState(), keys: [{ ...work, name: "bad name" }] };
-    expect(parseState({ version: 1, state })).toEqual(emptyState());
+    expect(parseState({ version: 1, state })).toBeNull();
   });
 
   it("drops dangling project and thread references and resets global", () => {

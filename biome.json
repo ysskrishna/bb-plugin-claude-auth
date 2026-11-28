@@ -74,7 +74,7 @@
       }
     },
     {
-      "includes": ["src/*.ts", "!src/*.test.ts", "!src/server.ts", "!src/server-*.ts"],
+      "includes": ["src/*.ts", "!src/*.test.ts", "!src/server.ts", "!src/server-*.ts", "!src/proxy-token.ts"],
       "linter": {
         "rules": {
           "style": {
@@ -102,7 +102,7 @@
       }
     },
     {
-      "includes": ["src/server.ts", "src/server-*.ts"],
+      "includes": ["src/server.ts", "src/server-*.ts", "src/proxy-token.ts"],
       "linter": {
         "rules": {
           "style": {
