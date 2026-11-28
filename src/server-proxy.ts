@@ -24,10 +24,14 @@ export function registerProxy(bb: Pick<BbPluginApi, "http" | "log">, deps: Proxy
         const token = req.headers.get("x-api-key");
         const keyId = token ? keyIdFromToken(await deps.secret(), token) : null;
         const key = keyId ? (await deps.loadState()).keys.find((k) => k.id === keyId) : undefined;
-        if (!key) return anthropicError(401, "authentication_error", "Invalid Claude Auth proxy token.");
+        if (!key) return anthropicError(401, "authentication_error", "Invalid Claude Auth Mode proxy token.");
         const read = await deps.readKey(key);
         if (!read.ok) {
-          return anthropicError(502, "api_error", `Claude Auth could not read key "${key.name}": ${read.failure}.`);
+          return anthropicError(
+            502,
+            "api_error",
+            `Claude Auth Mode could not read key "${key.name}": ${read.failure}.`,
+          );
         }
         try {
           const upstream = await deps.fetch(upstreamUrl(path, new URL(req.url).search), {
@@ -44,7 +48,7 @@ export function registerProxy(bb: Pick<BbPluginApi, "http" | "log">, deps: Proxy
           });
         } catch {
           bb.log.warn("Proxy could not reach Anthropic.");
-          return anthropicError(502, "api_error", "Claude Auth could not reach Anthropic.");
+          return anthropicError(502, "api_error", "Claude Auth Mode could not reach Anthropic.");
         }
       },
       { auth: "none" },

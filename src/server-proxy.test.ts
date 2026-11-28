@@ -43,7 +43,7 @@ function setup(overrides: Partial<ProxyDeps> = {}) {
   const call = (path: string, token: string | null, query = "") =>
     routes.get(path)?.handler({
       req: {
-        raw: new Request(`http://bb.local/api/v1/plugins/claude-auth/http${path}${query}`, {
+        raw: new Request(`http://bb.local/api/v1/plugins/claude-auth-mode/http${path}${query}`, {
           method: "POST",
           headers: { ...(token ? { "x-api-key": token } : {}), "content-type": "application/json" },
           body: '{"model":"demo"}',
@@ -75,7 +75,7 @@ describe("registerProxy", () => {
     const { call, upstream } = setup();
     const res = await call("/v1/messages", proxyToken(secret, "k2"));
     expect(res.status).toBe(502);
-    expect((await res.json()).error.message).toBe('Claude Auth could not read key "personal": command failed.');
+    expect((await res.json()).error.message).toBe('Claude Auth Mode could not read key "personal": command failed.');
     expect(upstream).toEqual([]);
   });
 

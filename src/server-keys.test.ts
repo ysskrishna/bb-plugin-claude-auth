@@ -27,7 +27,7 @@ describe("createKeyReader", () => {
       () => time,
     );
     // Each run appends a line, so the printed line count shows how often the command ran.
-    const runs = join(mkdtempSync(join(tmpdir(), "claude-auth-")), "runs");
+    const runs = join(mkdtempSync(join(tmpdir(), "claude-auth-mode-")), "runs");
     const key = command("k1", `echo x >> '${runs}'; echo " sk-ant-demo-000-$(wc -l < '${runs}' | tr -d ' ') "`);
     expect(await reader.readKey(key)).toEqual({ ok: true, value: "sk-ant-demo-000-1" });
     time = 4 * 60_000;

@@ -19,13 +19,13 @@ describe("envEntries", () => {
   it("routes a key through the proxy with a token, never the key", () => {
     const entries = envEntries(state, { threadId: "t2", projectId: "demo-app" }, token);
     expect(Object.fromEntries(entries.map((e) => [e.name, e.value]))).toEqual({
-      ANTHROPIC_BASE_URL: { serverPath: "/api/v1/plugins/claude-auth/http" },
+      ANTHROPIC_BASE_URL: { serverPath: "/api/v1/plugins/claude-auth-mode/http" },
       ANTHROPIC_API_KEY: "token-for-k1",
       CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST: "1",
       ENABLE_TOOL_SEARCH: "true",
       _CLAUDE_CODE_ASSUME_FIRST_PARTY_BASE_URL: "1",
     });
-    for (const entry of entries) expect(entry.reason).toBe('Claude Auth: key "work" (project default)');
+    for (const entry of entries) expect(entry.reason).toBe('Claude Auth Mode: key "work" (project default)');
   });
 
   it("names the level the choice came from", () => {

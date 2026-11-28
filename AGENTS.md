@@ -1,8 +1,8 @@
-# Working in Claude Auth
+# Working in Claude Auth Mode
 
 ## Scope
 
-Claude Auth lets each Claude Code thread in BB bill either the user's Claude
+Claude Auth Mode lets each Claude Code thread in BB bill either the user's Claude
 subscription or one of their named Anthropic API keys, chosen per thread, then
 per project, then globally. BB owns providers, threads, process restarts, and
 secret handling at the provider boundary. Reuse those.
@@ -40,9 +40,9 @@ The plugin is built in slices; this is the planned layout.
   open-ended (`>=` the oldest tested BB) and the SDK pinned exactly. The daily
   BB compat run against the latest stable BB reports a release that breaks the
   plugin; fix forward.
-- The display name is Claude Auth. The package and marketplace ID are
-  `bb-plugin-claude-auth`; BB drops the `bb-plugin-` prefix, so the runtime ID
-  is `claude-auth`. BB stores plugin data by ID; an identity change needs an
+- The display name is Claude Auth Mode. The npm package is
+  `bb-plugin-claude-auth-mode`. The marketplace ID and the runtime ID are
+  `claude-auth-mode` (the crawler and BB strip the `bb-plugin-` prefix). BB stores plugin data by ID; an identity change needs an
   explicit data transfer.
 
 ## Checks and changes

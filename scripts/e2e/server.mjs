@@ -24,7 +24,7 @@ import { unexpectedSeedEvents } from "./seed-events.mjs";
  * names a dotenv file with OPENAI_API_KEY; when given, the scratch Codex logs
  * in with it (stdin only, never printed) so a demo thread can run real turns.
  */
-export async function startScratchServer({ projectName = "Claude Auth smoke", openaiKeyFile } = {}) {
+export async function startScratchServer({ projectName = "Claude Auth Mode smoke", openaiKeyFile } = {}) {
   const args = process.argv.slice(2);
   const appIndex = args.indexOf("--app-dir");
   const sourceAppDir = resolve(appIndex < 0 ? "node_modules/bb-app" : args[appIndex + 1]);
@@ -33,7 +33,7 @@ export async function startScratchServer({ projectName = "Claude Auth smoke", op
     throw new Error("Refusing BB_SERVER_URL on the developer's port 38886. Strip inherited BB_* variables.");
   }
   const systemTmp = realpathSync(tmpdir());
-  const scratch = mkdtempSync(join(systemTmp, "bb-plugin-claude-auth-smoke-"));
+  const scratch = mkdtempSync(join(systemTmp, "bb-plugin-claude-auth-mode-smoke-"));
   if (!scratch.startsWith(`${systemTmp}/`)) throw new Error("Scratch data must be under the system temp directory");
   const children = new Set();
   let cleaning;

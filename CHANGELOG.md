@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0]
+
 ### Added
 
 - Named Anthropic API keys for Claude Code, from a command that runs on the BB server or pasted once and stored write-only.
@@ -14,4 +16,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A local proxy that adds the real key, so threads only receive a proxy URL and token.
 - A settings page for keys and defaults, with a warning when `apiKeyHelper` is set.
 - A composer pill that shows and sets the thread's choice.
-- `bb claude-auth status` and `bb claude-auth use` commands.
+- `bb claude-auth-mode status` and `bb claude-auth-mode use` commands.

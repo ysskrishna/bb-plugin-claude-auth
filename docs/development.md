@@ -5,7 +5,7 @@ npm ci
 npm run check   # lint, format, Knip, types, unit tests, script tests, build, bundle check
 ```
 
-Install your working copy into BB with `bb plugin install /path/to/bb-plugin-claude-auth`.
+Install your working copy into BB with `bb plugin install /path/to/bb-plugin-claude-auth-mode`.
 That is your real BB: the plugin acts on your real threads. Use the scratch
 server below for anything you want to try without that.
 

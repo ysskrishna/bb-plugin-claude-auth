@@ -9,7 +9,7 @@ import "./pill.css";
 
 const PROVIDER_ID = "claude-code";
 
-export function ClaudeAuthChip() {
+export function ClaudeAuthModeChip() {
   const composer = useComposer();
   const [error, setError] = useState<string | null>(null);
   const { scope } = composer;
@@ -29,7 +29,7 @@ export function ClaudeAuthChip() {
   if (threadId === null) {
     // A draft has no thread yet, so there is nothing to set: show the project default.
     return (
-      <span role="status" className="claude-auth-pill" title={`${detail}. Choose per thread once it exists.`}>
+      <span role="status" className="claude-auth-mode-pill" title={`${detail}. Choose per thread once it exists.`}>
         {label}
       </span>
     );
@@ -46,7 +46,7 @@ export function ClaudeAuthChip() {
     await refetch();
   };
   return (
-    <span className="claude-auth-pill claude-auth-pill-menu" title={error ?? detail}>
+    <span className="claude-auth-mode-pill claude-auth-mode-pill-menu" title={error ?? detail}>
       {label}
       <select
         aria-label="Claude Code billing"

@@ -6,7 +6,7 @@ const secret = Buffer.from("demo-secret-000-demo-secret-0000");
 describe("proxy token", () => {
   it("round-trips the key id", () => {
     const token = proxyToken(secret, "k_work");
-    expect(token).toMatch(/^ca1\.k_work\.[A-Za-z0-9_-]+$/);
+    expect(token).toMatch(/^cam1\.k_work\.[A-Za-z0-9_-]+$/);
     expect(keyIdFromToken(secret, token)).toBe("k_work");
   });
 
@@ -18,8 +18,8 @@ describe("proxy token", () => {
     for (const bad of [
       "",
       "sk-ant-demo-000",
-      "ca1.k_work",
-      "ca1..x",
+      "cam1.k_work",
+      "cam1..x",
       `${token}.extra`,
       `ca2.k_work.${mac}`,
       `${token}x`,

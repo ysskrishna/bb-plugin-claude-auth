@@ -1,18 +1,16 @@
-# Claude Auth
+# Claude Auth Mode
 
-[![CI](https://github.com/ysskrishna/bb-plugin-claude-auth/actions/workflows/ci.yml/badge.svg)](https://github.com/ysskrishna/bb-plugin-claude-auth/actions/workflows/ci.yml)
-[![GitHub release](https://img.shields.io/github/v/release/ysskrishna/bb-plugin-claude-auth?label=release)](https://github.com/ysskrishna/bb-plugin-claude-auth/releases)
-[![BB Marketplace](https://img.shields.io/badge/BB-Marketplace-181717)](https://getbb.app/marketplace/bb-plugin-claude-auth)
+[![CI](https://github.com/ysskrishna/bb-plugin-claude-auth-mode/actions/workflows/ci.yml/badge.svg)](https://github.com/ysskrishna/bb-plugin-claude-auth-mode/actions/workflows/ci.yml)
+[![GitHub release](https://img.shields.io/github/v/release/ysskrishna/bb-plugin-claude-auth-mode?label=release)](https://github.com/ysskrishna/bb-plugin-claude-auth-mode/releases)
+[![BB Marketplace](https://img.shields.io/badge/BB-Marketplace-181717)](https://getbb.app/marketplace/claude-auth-mode)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 [![Author site](https://img.shields.io/badge/author-ysskrishna.space-informational)](https://ysskrishna.space)
 
 A [BB](https://getbb.app) plugin that lets each Claude Code thread bill either your Claude subscription or one of your named Anthropic API keys, chosen per thread, then per project, then globally.
 
-**Status: not yet released.** The commands below work once the first release is published.
+![Claude Auth Mode settings with two demo keys, light theme](docs/screenshots/settings-light.png)
 
-![Claude Auth settings with two demo keys, light theme](docs/screenshots/settings-light.png)
-
-![Claude Auth settings with two demo keys, dark theme](docs/screenshots/settings-dark.png)
+![Claude Auth Mode settings with two demo keys, dark theme](docs/screenshots/settings-dark.png)
 
 ## Features
 
@@ -22,7 +20,7 @@ A [BB](https://getbb.app) plugin that lets each Claude Code thread bill either y
 | **Per thread, project, global** | A thread uses its own choice, else its project's, else the global default. Subscription is the default. |
 | **Composer pill** | Shows whether the thread bills your subscription or a named key, and where the choice comes from. Its menu sets the choice for the thread. |
 | **Settings page** | Manage keys, the global default, and per-project defaults. Warns when `apiKeyHelper` is set in `~/.claude/settings.json`. |
-| **CLI** | `bb claude-auth status` and `bb claude-auth use` read and change the choice. Keys are managed only in the settings page. |
+| **CLI** | `bb claude-auth-mode status` and `bb claude-auth-mode use` read and change the choice. Keys are managed only in the settings page. |
 
 ## How it works
 
@@ -43,30 +41,30 @@ A thread on a named key gets a local proxy URL and a proxy token, never the real
 
 Requires **BB 0.50.1 or later**. The release badge above reflects published GitHub Releases.
 
-Install from [BB Marketplace](https://getbb.app/marketplace/bb-plugin-claude-auth):
+Install from [BB Marketplace](https://getbb.app/marketplace/claude-auth-mode):
 
 ```sh
-bb plugin install bb-plugin-claude-auth
+bb plugin install claude-auth-mode
 ```
 
 <details>
 <summary><b>Install a specific release from GitHub</b></summary>
 
-Install the stable release from [Releases](https://github.com/ysskrishna/bb-plugin-claude-auth/releases).
+Install the stable release from [Releases](https://github.com/ysskrishna/bb-plugin-claude-auth-mode/releases).
 
 ```sh
-bb plugin install git:github.com/ysskrishna/bb-plugin-claude-auth@v0.1.0
+bb plugin install git:github.com/ysskrishna/bb-plugin-claude-auth-mode@v0.1.0
 ```
 
 </details>
 
-BB shows the source for confirmation before installing it. The package ID is `bb-plugin-claude-auth`; BB runs it as `claude-auth`. Turn the plugin off or on with the switch on its page, **Settings > Claude Auth**.
+BB shows the source for confirmation before installing it. The npm package is `bb-plugin-claude-auth-mode`; the marketplace ID and runtime ID are `claude-auth-mode`. Turn the plugin off or on with the switch on its page, **Settings > Claude Auth Mode**.
 
 <details>
 <summary><b>Track development</b></summary>
 
 ```sh
-bb plugin install git:github.com/ysskrishna/bb-plugin-claude-auth@main
+bb plugin install git:github.com/ysskrishna/bb-plugin-claude-auth-mode@main
 ```
 
 </details>
@@ -77,8 +75,8 @@ bb plugin install git:github.com/ysskrishna/bb-plugin-claude-auth@main
 <summary><b>Build and check</b></summary>
 
 ```sh
-git clone https://github.com/ysskrishna/bb-plugin-claude-auth.git
-cd bb-plugin-claude-auth
+git clone https://github.com/ysskrishna/bb-plugin-claude-auth-mode.git
+cd bb-plugin-claude-auth-mode
 npm ci
 npm run check
 ```
@@ -89,13 +87,13 @@ The [development guide](docs/development.md) covers the isolated scratch BB and 
 
 ## Project links
 
-- [Releases](https://github.com/ysskrishna/bb-plugin-claude-auth/releases) and [issues](https://github.com/ysskrishna/bb-plugin-claude-auth/issues)
+- [Releases](https://github.com/ysskrishna/bb-plugin-claude-auth-mode/releases) and [issues](https://github.com/ysskrishna/bb-plugin-claude-auth-mode/issues)
 - [Security policy](SECURITY.md)
-- [BB Marketplace](https://getbb.app/marketplace/bb-plugin-claude-auth) and [listing maintenance](docs/marketplace.md)
+- [BB Marketplace](https://getbb.app/marketplace/claude-auth-mode) and [listing maintenance](docs/marketplace.md)
 
 ## Built and maintained by
 
-Claude Auth is built and maintained by:
+Claude Auth Mode is built and maintained by:
 
 | | Name | GitHub | Role |
 | --- | --- | --- | --- |
@@ -110,7 +108,7 @@ See [CHANGELOG](CHANGELOG.md) for release history and unreleased changes.
 If you find this project helpful:
 
 - ⭐ Star the repository
-- 🐛 [Report issues](https://github.com/ysskrishna/bb-plugin-claude-auth/issues)
+- 🐛 [Report issues](https://github.com/ysskrishna/bb-plugin-claude-auth-mode/issues)
 - 🔀 Submit pull requests
 - 💝 [Sponsor on GitHub](https://github.com/sponsors/ysskrishna)
 
@@ -124,6 +122,6 @@ MIT © [Y. Siva Sai Krishna](https://github.com/ysskrishna) - see [LICENSE](LICE
   <a href="https://github.com/ysskrishna">Author's GitHub</a> •
   <a href="https://linkedin.com/in/ysskrishna">Author's LinkedIn</a> •
   <a href="https://ysskrishna.space">Author's site</a> •
-  <a href="https://github.com/ysskrishna/bb-plugin-claude-auth/releases">Releases</a> •
-  <a href="https://github.com/ysskrishna/bb-plugin-claude-auth/issues">Report Issues</a>
+  <a href="https://github.com/ysskrishna/bb-plugin-claude-auth-mode/releases">Releases</a> •
+  <a href="https://github.com/ysskrishna/bb-plugin-claude-auth-mode/issues">Report Issues</a>
 </p>

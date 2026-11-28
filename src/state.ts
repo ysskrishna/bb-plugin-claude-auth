@@ -1,4 +1,4 @@
-// Claude Auth state model: schemas, versioned parse, and pure operations.
+// Claude Auth Mode state model: schemas, versioned parse, and pure operations.
 import { z } from "zod";
 
 const KeySourceSchema = z.discriminatedUnion("kind", [

@@ -7,7 +7,7 @@ releases and unmerged branches are not maintained separately.
 
 ## Report a vulnerability
 
-Use [GitHub's private vulnerability reporting](https://github.com/ysskrishna/bb-plugin-claude-auth/security/advisories/new).
+Use [GitHub's private vulnerability reporting](https://github.com/ysskrishna/bb-plugin-claude-auth-mode/security/advisories/new).
 Include the affected version or commit, reproduction steps, and likely impact.
 Do not post credentials, API keys, private conversations, or exploit details in public issues.
 
@@ -16,7 +16,7 @@ is no guaranteed response time or bug bounty program.
 
 ## Plugin access
 
-Claude Auth is planned to let you pick the Anthropic API key a Claude Code
+Claude Auth Mode is planned to let you pick the Anthropic API key a Claude Code
 thread uses. It will store key names, key sources, and your choices in BB plugin
 storage. A pasted key is written to a file readable only by the BB server user,
 and a key command runs on the BB server. Key values are not stored in plugin

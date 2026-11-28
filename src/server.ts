@@ -1,4 +1,4 @@
-// Claude Auth: chooses subscription or a named API key for Claude Code threads.
+// Claude Auth Mode: chooses subscription or a named API key for Claude Code threads.
 // Wiring only: decisions live in the pure modules.
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -40,7 +40,10 @@ export default async function plugin(bb: BbPluginApi) {
 
   bb.providers.experimental_contributeEnvHealth("claude-code", async () =>
     (await store.load()).keys.length > 0
-      ? { label: "Claude Auth", statusMessage: "Threads set to a named key authenticate through Claude Auth." }
+      ? {
+          label: "Claude Auth Mode",
+          statusMessage: "Threads set to a named key authenticate through Claude Auth Mode.",
+        }
       : null,
   );
 
@@ -90,14 +93,14 @@ export default async function plugin(bb: BbPluginApi) {
   };
 
   bb.cli.register({
-    name: "claude-auth",
+    name: "claude-auth-mode",
     summary: "Show or change whether Claude Code bills the subscription or a named API key",
     commands: [
-      { name: "status", summary: "Show keys and choices", usage: "bb claude-auth status [--json]" },
+      { name: "status", summary: "Show keys and choices", usage: "bb claude-auth-mode status [--json]" },
       {
         name: "use",
         summary: "Choose subscription, inherit, or a named key for a thread, project, or globally",
-        usage: "bb claude-auth use <subscription|inherit|key-name> (--thread [id] | --project <id> | --global)",
+        usage: "bb claude-auth-mode use <subscription|inherit|key-name> (--thread [id] | --project <id> | --global)",
       },
     ],
     async run(argv, ctx) {

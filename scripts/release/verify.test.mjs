@@ -7,7 +7,7 @@ import { test } from "node:test";
 
 const script = resolve("scripts/release/verify.mjs");
 function verify(tag, versions = ["0.1.0", "0.1.0", "0.1.0"]) {
-  const cwd = mkdtempSync(join(tmpdir(), "claude-auth-release-"));
+  const cwd = mkdtempSync(join(tmpdir(), "claude-auth-mode-release-"));
   try {
     writeFileSync(join(cwd, "package.json"), JSON.stringify({ version: versions[0] }));
     writeFileSync(
