@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/ysskrishna/bb-plugin-claude-auth-mode/actions/workflows/ci.yml/badge.svg)](https://github.com/ysskrishna/bb-plugin-claude-auth-mode/actions/workflows/ci.yml)
 [![GitHub release](https://img.shields.io/github/v/release/ysskrishna/bb-plugin-claude-auth-mode?label=release)](https://github.com/ysskrishna/bb-plugin-claude-auth-mode/releases)
-[![BB Marketplace](https://img.shields.io/badge/BB-Marketplace-181717)](https://getbb.app/marketplace/bb-plugin-claude-auth-mode)
+[![BB Marketplace](https://img.shields.io/badge/BB-Marketplace-181717)](https://getbb.app/marketplace/claude-auth-mode)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 [![Author site](https://img.shields.io/badge/author-ysskrishna.space-informational)](https://ysskrishna.space)
 
@@ -41,7 +41,7 @@ A thread on a named key gets a local proxy URL and a proxy token, never the real
 
 Requires **BB 0.50.1 or later**. The release badge above reflects published GitHub Releases.
 
-Install from [BB Marketplace](https://getbb.app/marketplace/bb-plugin-claude-auth-mode):
+Install from [BB Marketplace](https://getbb.app/marketplace/claude-auth-mode):
 
 ```sh
 bb plugin install bb-plugin-claude-auth-mode
@@ -89,7 +89,7 @@ The [development guide](docs/development.md) covers the isolated scratch BB and 
 
 - [Releases](https://github.com/ysskrishna/bb-plugin-claude-auth-mode/releases) and [issues](https://github.com/ysskrishna/bb-plugin-claude-auth-mode/issues)
 - [Security policy](SECURITY.md)
-- [BB Marketplace](https://getbb.app/marketplace/bb-plugin-claude-auth-mode) and [listing maintenance](docs/marketplace.md)
+- [BB Marketplace](https://getbb.app/marketplace/claude-auth-mode) and [listing maintenance](docs/marketplace.md)
 
 ## Built and maintained by
 
