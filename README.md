@@ -8,23 +8,40 @@
 
 A [BB](https://getbb.app) plugin that lets each Claude Code thread bill either your Claude subscription or one of your named Anthropic API keys, chosen per thread, then per project, then globally.
 
-**Status: not yet released.** This repository is currently a scaffold; the features below describe the planned first release.
+**Status: not yet released.** The commands below work once the first release is published.
+
+![Claude Auth settings with two demo keys, light theme](docs/screenshots/settings-light.png)
+
+![Claude Auth settings with two demo keys, dark theme](docs/screenshots/settings-dark.png)
 
 ## Features
 
 | Feature | What it does |
 | --- | --- |
-| **Named API keys** | Add keys by name, from a command that prints the key or pasted once and stored write-only on the BB server. Key values never reach the browser, logs, or plugin storage. |
+| **Named API keys** | Add keys by name. A key comes from a command that prints it (runs on the BB server) or is pasted once and stored write-only on the BB server. Key values never reach the browser, logs, or plugin storage. |
 | **Per thread, project, global** | A thread uses its own choice, else its project's, else the global default. Subscription is the default. |
 | **Composer pill** | Shows whether the thread bills your subscription or a named key, and where the choice comes from. Its menu sets the choice for the thread. |
-| **Settings page** | Manage keys, the global default, and per-project defaults. |
+| **Settings page** | Manage keys, the global default, and per-project defaults. Warns when `apiKeyHelper` is set in `~/.claude/settings.json`. |
 | **CLI** | `bb claude-auth status` and `bb claude-auth use` read and change the choice. Keys are managed only in the settings page. |
 
-The plugin sets only `ANTHROPIC_API_KEY`. A change applies from the thread's next turn. If Claude Code's `apiKeyHelper` setting is in use, the plugin warns that Subscription cannot win while it is set. Codex and other providers, gateways, Bedrock, Vertex, and cost tracking are not supported.
+## How it works
+
+A thread on a named key gets a local proxy URL and a proxy token, never the real key. The proxy on the BB server adds the real key and forwards the request to `api.anthropic.com`.
+
+- **Key sources.** A command runs on the BB server with a 10 second timeout, and its output is cached for 5 minutes in memory. A pasted key is written once to a file (mode 0600) in the plugin's data directory.
+- **Failures.** If a key fails (command error, timeout, empty output, missing file), the request fails with an error that names the key. There is no fallback to Subscription.
+- **Timing.** A change applies from the thread's next turn.
+- **Proxy token.** BB records plugin environment values, so the token appears in the thread timeline. It only works against this BB server's proxy and stops working when the key is deleted.
+
+## Limits
+
+- Not compatible with BB's Account Pooler routing for Claude Code: use one or the other.
+- `apiKeyHelper` in `~/.claude/settings.json` overrides Subscription. The settings page warns; the plugin never edits Claude Code settings.
+- Not supported: Codex and other providers, `ANTHROPIC_AUTH_TOKEN`, gateways, Bedrock, Vertex, cost tracking, and automatic fallback on rate limits.
 
 ## Installation
 
-Not yet released; the commands below work once the first release is published. Requires **BB 0.50.1 or later**. The release badge above reflects published GitHub Releases.
+Requires **BB 0.50.1 or later**. The release badge above reflects published GitHub Releases.
 
 Install from [BB Marketplace](https://getbb.app/marketplace/bb-plugin-claude-auth):
 

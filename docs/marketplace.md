@@ -29,8 +29,9 @@ not require editing the registry entry. Source, name, and branding changes do.
 
 The package, runtime, and marketplace share the `bb-plugin-claude-auth` identity (BB runs it as `claude-auth`).
 The `^0.1.0` range permits later 0.1.x releases; bump it in a registry PR when
-moving to 0.2.0. The category and tags are a draft to confirm against the
-registry's current list before submitting.
+moving to 0.2.0. The category `agents-and-providers` ("Add, choose, configure, route, or coordinate
+who runs a thread") is from the registry's `marketplace.base.json`; confirm it
+still exists before submitting.
 
 ```json
 {
@@ -44,7 +45,7 @@ registry's current list before submitting.
     "github": "ysskrishna",
     "url": "https://ysskrishna.space"
   },
-  "category": "token-usage-and-limits",
+  "category": "agents-and-providers",
   "overview": "./overview/bb-plugin-claude-auth.md",
   "screenshots": ["./screenshots/bb-plugin-claude-auth/overview.png"],
   "source": {
