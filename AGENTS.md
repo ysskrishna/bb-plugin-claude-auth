@@ -40,9 +40,9 @@ The plugin is built in slices; this is the planned layout.
   open-ended (`>=` the oldest tested BB) and the SDK pinned exactly. The daily
   BB compat run against the latest stable BB reports a release that breaks the
   plugin; fix forward.
-- The display name is Claude Auth Mode. The package and marketplace ID are
-  `bb-plugin-claude-auth-mode`; BB drops the `bb-plugin-` prefix, so the runtime ID
-  is `claude-auth-mode`. BB stores plugin data by ID; an identity change needs an
+- The display name is Claude Auth Mode. The npm package is
+  `bb-plugin-claude-auth-mode`. The marketplace ID and the runtime ID are
+  `claude-auth-mode` (the crawler and BB strip the `bb-plugin-` prefix). BB stores plugin data by ID; an identity change needs an
   explicit data transfer.
 
 ## Checks and changes
