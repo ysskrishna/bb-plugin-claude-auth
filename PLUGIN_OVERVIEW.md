@@ -37,5 +37,5 @@ proxy, and stops working when the key is deleted.
 ## Requirements
 
 BB 0.50.1 or later. The package ID is `bb-plugin-claude-auth-mode`; BB runs it as
-`claude-auth-mode`. Not yet released; for installation and release status, see the
+`claude-auth-mode`. For installation and release status, see the
 [project README](https://github.com/ysskrishna/bb-plugin-claude-auth-mode#readme).

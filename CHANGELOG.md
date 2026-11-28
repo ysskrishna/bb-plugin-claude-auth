@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0]
+
 ### Added
 
 - Named Anthropic API keys for Claude Code, from a command that runs on the BB server or pasted once and stored write-only.

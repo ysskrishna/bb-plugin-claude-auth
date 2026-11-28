@@ -8,8 +8,6 @@
 
 A [BB](https://getbb.app) plugin that lets each Claude Code thread bill either your Claude subscription or one of your named Anthropic API keys, chosen per thread, then per project, then globally.
 
-**Status: not yet released.** The commands below work once the first release is published.
-
 ![Claude Auth Mode settings with two demo keys, light theme](docs/screenshots/settings-light.png)
 
 ![Claude Auth Mode settings with two demo keys, dark theme](docs/screenshots/settings-dark.png)
