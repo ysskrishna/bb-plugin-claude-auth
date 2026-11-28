@@ -44,7 +44,7 @@ Requires **BB 0.50.1 or later**. The release badge above reflects published GitH
 Install from [BB Marketplace](https://getbb.app/marketplace/claude-auth-mode):
 
 ```sh
-bb plugin install bb-plugin-claude-auth-mode
+bb plugin install claude-auth-mode
 ```
 
 <details>
