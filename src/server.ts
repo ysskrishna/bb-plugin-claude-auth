@@ -46,9 +46,19 @@ export default async function plugin(bb: BbPluginApi) {
 
   registerProxy(bb, { secret: store.proxySecret, loadState: store.load, readKey: keys.readKey, fetch });
 
+  const threadProject = async (threadId: string | undefined) => {
+    if (threadId === undefined) return null;
+    try {
+      return (await bb.sdk.threads.get({ threadId })).projectId ?? null;
+    } catch {
+      return null;
+    }
+  };
+
   bb.rpc.register(rpcContract, {
-    getState: async () => ({
+    getState: async ({ threadId }) => ({
       state: await store.load(),
+      threadProjectId: await threadProject(threadId),
       warnings: { apiKeyHelper: await hasApiKeyHelper(), keyFailures: keys.failures() },
     }),
     addKey: async ({ name, source }) => {

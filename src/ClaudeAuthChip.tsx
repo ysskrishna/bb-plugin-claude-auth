@@ -1,6 +1,6 @@
 // The composer pill: which billing choice this thread uses, and where it comes from. The menu is a
 // native select laid over the label, so keyboard, screen reader and clipping behave. Claude Code only.
-import { experimental_useSidebarThreads, useComposer } from "@get-bb/plugin-sdk/app";
+import { useComposer } from "@get-bb/plugin-sdk/app";
 import { useState } from "react";
 import { choiceLabel, choiceOptions, choiceValue, INHERIT, sourceLabel, valueChoice } from "./choices";
 import { resolveChoice } from "./resolve";
@@ -11,19 +11,17 @@ const PROVIDER_ID = "claude-code";
 
 export function ClaudeAuthChip() {
   const composer = useComposer();
-  const { threads } = experimental_useSidebarThreads();
-  const { rpc, data, refetch } = useAuthState();
   const [error, setError] = useState<string | null>(null);
   const { scope } = composer;
+  const threadId = scope.kind === "thread" ? scope.threadId : null;
+  const { rpc, data, refetch } = useAuthState(threadId ?? undefined);
   const providerId = composer.selection?.providerId;
   if (data === null || scope.kind === "queued-message" || (providerId !== undefined && providerId !== PROVIDER_ID)) {
     return null;
   }
 
   const { state } = data;
-  const threadId = scope.kind === "thread" ? scope.threadId : null;
-  const projectId =
-    scope.kind === "thread" ? (threads.find((thread) => thread.id === threadId)?.projectId ?? null) : scope.projectId;
+  const projectId = scope.kind === "thread" ? data.threadProjectId : scope.projectId;
   const { choice, from } = resolveChoice(state, threadId, projectId);
   const label = choiceLabel(state, choice);
   const detail = `Claude Code bills ${label} (${sourceLabel(from)})`;

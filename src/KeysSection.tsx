@@ -99,15 +99,15 @@ function KeyRow({
 function AddKeyForm({ actions }: { actions: KeysActions }) {
   const [name, setName] = useState("");
   const [kind, setKind] = useState<Source>("stored");
-  const [secret, setSecret] = useState("");
+  const [value, setValue] = useState("");
   const [busy, setBusy] = useState(false);
   const submit = async () => {
     setBusy(true);
-    const ok = await actions.add(name, kind === "stored" ? { kind, value: secret } : { kind, command: secret });
+    const ok = await actions.add(name, kind === "stored" ? { kind, value: value } : { kind, command: value });
     setBusy(false);
     if (ok) {
       setName("");
-      setSecret("");
+      setValue("");
     }
   };
   return (
@@ -131,7 +131,7 @@ function AddKeyForm({ actions }: { actions: KeysActions }) {
         value={kind}
         onChange={(event) => {
           setKind(event.target.value as Source);
-          setSecret("");
+          setValue("");
         }}
       >
         <option value="stored">Paste key</option>
@@ -143,10 +143,10 @@ function AddKeyForm({ actions }: { actions: KeysActions }) {
         autoComplete="off"
         placeholder={kind === "stored" ? "Paste the key" : "Command that prints the key"}
         className={`${inputClass} min-w-48 flex-1`}
-        value={secret}
-        onChange={(event) => setSecret(event.target.value)}
+        value={value}
+        onChange={(event) => setValue(event.target.value)}
       />
-      <button type="submit" className={buttonClass} disabled={busy || name === "" || secret.trim() === ""}>
+      <button type="submit" className={buttonClass} disabled={busy || name === "" || value.trim() === ""}>
         Add key
       </button>
     </form>

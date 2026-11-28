@@ -9,18 +9,18 @@ export function errorDetail(error: unknown): string {
   return (error instanceof Error && error.message.replace(/^HTTP \d+: /, "").trim()) || "Unknown error";
 }
 
-export function useAuthState() {
+export function useAuthState(threadId?: string) {
   const rpc = useRpc<typeof rpcContract>();
   const [data, setData] = useState<AuthData | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const refetch = useCallback(async () => {
     try {
-      setData(await rpc.call("getState", {}));
+      setData(await rpc.call("getState", threadId === undefined ? {} : { threadId }));
       setLoadError(null);
     } catch (error) {
       setLoadError(errorDetail(error));
     }
-  }, [rpc]);
+  }, [rpc, threadId]);
   useEffect(() => {
     void refetch();
   }, [refetch]);

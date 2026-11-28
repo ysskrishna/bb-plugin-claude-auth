@@ -14,9 +14,11 @@ const empty = z.object({});
 
 export const rpcContract = defineRpcContract({
   getState: {
-    input: empty,
+    input: z.object({ threadId: z.string().optional() }),
     output: z.object({
       state: StateSchema,
+      /** Project of the requested thread; null when no thread was given or it cannot be read. */
+      threadProjectId: z.string().nullable(),
       warnings: z.object({
         /** Claude Code settings define apiKeyHelper, so Subscription cannot win. */
         apiKeyHelper: z.boolean(),
