@@ -58,7 +58,7 @@ bb plugin install git:github.com/ysskrishna/bb-plugin-claude-auth-mode@v0.1.0
 
 </details>
 
-BB shows the source for confirmation before installing it. The package ID is `bb-plugin-claude-auth-mode`; BB runs it as `claude-auth-mode`. Turn the plugin off or on with the switch on its page, **Settings > Claude Auth Mode**.
+BB shows the source for confirmation before installing it. The npm package is `bb-plugin-claude-auth-mode`; the marketplace ID and runtime ID are `claude-auth-mode`. Turn the plugin off or on with the switch on its page, **Settings > Claude Auth Mode**.
 
 <details>
 <summary><b>Track development</b></summary>
