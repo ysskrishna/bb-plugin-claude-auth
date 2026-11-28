@@ -1,42 +1,54 @@
 # BB Community listing
 
-The public registry is [get-bb/marketplace](https://github.com/get-bb/marketplace#submit-a-plugin).
-A reviewed pull request adds the plugin to BB Community. Claude Auth is not yet
-released or listed.
+The public registry is [get-bb/marketplace](https://github.com/get-bb/marketplace#publish-a-plugin).
+Claude Auth Mode is listed in two ways: the crawler self-publishes it, and an entry
+pull request keeps it in the live catalog meanwhile.
+
+## How the listing works
+
+- The crawler lists a repository that has the `bb-plugin` topic and a stable `vX.Y.Z`
+  release tag. It reads the listing from the newest release: `package.json`
+  (`bb`, `bbMarketplace`, `keywords`), `PLUGIN_OVERVIEW.md`, and the screenshots.
+- The live catalog still serves the legacy `entries/` files. The registry's publish
+  workflow runs in shadow mode, so a self-published listing appears there only
+  after live mode is enabled. So we also open an entry PR, as other plugins did.
+- The entry `id` is `claude-auth-mode`, the package name without `bb-plugin-`, which is
+  what the crawler computes. The self-published listing later replaces the entry
+  because the id and the source match.
 
 ## Listing steps
 
-1. Merge and verify the plugin PR.
-2. Publish a stable version using [tag-based releases](../AGENTS.md#tag-based-releases).
-3. Verify a fresh install from that exact public tag on a compatible BB version.
-   Recheck current marketplace requirements and SDK/host dependency placement.
-4. Add or update `entries/bb-plugin-claude-auth.json` in a fork of `get-bb/marketplace`
-   when the source, name, or branding changes. The planned entry is shown below.
-5. Copy `PLUGIN_OVERVIEW.md` to `overview/bb-plugin-claude-auth.md`. It must be plain
-   supported Markdown, under 4,000 characters, with absolute HTTPS links.
-6. Copy `docs/screenshots/marketplace-overview.png` to
-   `screenshots/bb-plugin-claude-auth/overview.png`. Current community rules require
-   PNG/JPEG/WebP images at least 1,200 px wide and no larger than 2 MiB; up to six.
-7. In the registry checkout run `npm ci`, `npm run build`, `npm test`,
+1. Merge the release preparation and publish the stable version using
+   [tag-based releases](../AGENTS.md#tag-based-releases). Keep the repository topic `bb-plugin`.
+2. Run `npx --no-install bb plugin publish --check` and fix what it flags.
+   Without a tag it reports only `no-release-tag`.
+3. Verify a fresh install from the public tag on a compatible BB version.
+4. In a fork of `get-bb/marketplace` add:
+   - `entries/claude-auth-mode.json` (below)
+   - `overview/claude-auth-mode.md`, a copy of `PLUGIN_OVERVIEW.md` (plain Markdown,
+     under 4,000 characters, absolute HTTPS links)
+   - `screenshots/claude-auth-mode/overview.png`, a copy of
+     `docs/screenshots/marketplace-overview.png` (PNG/JPEG/WebP, at least 1,200 px
+     wide, at most 2 MiB, up to six)
+5. In the registry checkout run `npm ci`, `npm run build`, `npm test`,
    `npm run gate:v1`, and `npm run check`. The last check validates the remote source.
-8. Open a registry PR for the changes and address maintainer review. Verify
-   updates on the live listing after the PR is merged.
+6. Open the registry PR. Say that the crawler lists the release and that the live
+   catalog still serves legacy entries, and link the release source. Address review.
+7. Check the plugin's verdict in the registry's
+   [report.json](https://getbb.app/marketplace/v1/index/v1/report.json) after the next crawl.
 
-A `range` source discovers stable version tags, so later compatible releases do
-not require editing the registry entry. Source, name, and branding changes do.
+Later compatible releases need no registry edit: the `^0.1.0` range follows 0.1.x
+tags and the crawler reads each new release. Bump the range for 0.2.0.
 
 ## Registry entry
 
-The package, runtime, and marketplace share the `bb-plugin-claude-auth` identity (BB runs it as `claude-auth`).
-The `^0.1.0` range permits later 0.1.x releases; bump it in a registry PR when
-moving to 0.2.0. The category `agents-and-providers` ("Add, choose, configure, route, or coordinate
-who runs a thread") is from the registry's `marketplace.base.json`; confirm it
-still exists before submitting.
+The category `agents-and-providers` is from the registry's `marketplace.base.json`;
+confirm it still exists before submitting.
 
 ```json
 {
-  "id": "bb-plugin-claude-auth",
-  "displayName": "Claude Auth",
+  "id": "claude-auth-mode",
+  "displayName": "Claude Auth Mode",
   "description": "Choose subscription or a named API key per project and per thread for Claude Code.",
   "icon": "KeyRound",
   "tags": ["claude-code", "anthropic", "api-key", "subscription", "auth", "billing"],
@@ -46,11 +58,11 @@ still exists before submitting.
     "url": "https://ysskrishna.space"
   },
   "category": "agents-and-providers",
-  "overview": "./overview/bb-plugin-claude-auth.md",
-  "screenshots": ["./screenshots/bb-plugin-claude-auth/overview.png"],
+  "overview": "./overview/claude-auth-mode.md",
+  "screenshots": ["./screenshots/claude-auth-mode/overview.png"],
   "source": {
     "git": {
-      "url": "https://github.com/ysskrishna/bb-plugin-claude-auth.git",
+      "url": "https://github.com/ysskrishna/bb-plugin-claude-auth-mode.git",
       "range": "^0.1.0"
     }
   }
