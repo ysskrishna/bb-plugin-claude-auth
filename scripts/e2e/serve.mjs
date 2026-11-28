@@ -16,7 +16,7 @@ const option = (name) => {
 };
 const minutes = Number(option("--minutes") ?? 120);
 const server = await startScratchServer({
-  projectName: "Payments service",
+  projectName: "demo-app",
   openaiKeyFile: option("--openai-key-file"),
 });
 try {
