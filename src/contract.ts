@@ -2,17 +2,12 @@
 // so zod stays out of the browser bundle.
 import { defineRpcContract } from "@get-bb/plugin-sdk";
 import { z } from "zod";
-import { ChoiceSchema, StateSchema } from "./state";
+import { ChoiceSchema, LevelSchema, StateSchema } from "./state";
 
-const LevelSchema = z.discriminatedUnion("kind", [
-  z.object({ kind: z.literal("global") }),
-  z.object({ kind: z.literal("project"), id: z.string() }),
-  z.object({ kind: z.literal("thread"), id: z.string() }),
-]);
 /** The stored `value` is accepted here only and is never returned by any method. */
 const NewKeySourceSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("command"), command: z.string().min(1) }),
-  z.object({ kind: z.literal("stored"), value: z.string().min(1) }),
+  z.object({ kind: z.literal("stored"), value: z.string().trim().min(1) }),
 ]);
 
 const empty = z.object({});

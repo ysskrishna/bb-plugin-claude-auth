@@ -5,15 +5,23 @@ const KeySourceSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("command"), command: z.string() }),
   z.object({ kind: z.literal("stored") }),
 ]);
+/** The CLI reads these as targets, so a key cannot take them. */
+const RESERVED_NAMES = ["subscription", "inherit"];
 const KeyNameSchema = z
   .string()
   .min(1)
   .max(40)
-  .regex(/^[A-Za-z0-9_-]+$/);
+  .regex(/^[A-Za-z0-9_-]+$/)
+  .refine((name) => !RESERVED_NAMES.includes(name.toLowerCase()));
 const NamedKeySchema = z.object({ id: z.string(), name: KeyNameSchema, source: KeySourceSchema });
 export const ChoiceSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("subscription") }),
   z.object({ kind: z.literal("key"), keyId: z.string() }),
+]);
+export const LevelSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("global") }),
+  z.object({ kind: z.literal("project"), id: z.string() }),
+  z.object({ kind: z.literal("thread"), id: z.string() }),
 ]);
 export const StateSchema = z.object({
   keys: z.array(NamedKeySchema),
@@ -26,7 +34,7 @@ export type KeySource = z.infer<typeof KeySourceSchema>;
 export type NamedKey = z.infer<typeof NamedKeySchema>;
 export type Choice = z.infer<typeof ChoiceSchema>;
 export type State = z.infer<typeof StateSchema>;
-export type Level = { kind: "global" } | { kind: "project"; id: string } | { kind: "thread"; id: string };
+export type Level = z.infer<typeof LevelSchema>;
 
 type Result = { ok: true; state: State } | { ok: false; error: string };
 
@@ -68,7 +76,7 @@ export function findKeyByName(state: State, name: string): NamedKey | undefined 
 
 function checkName(state: State, name: string, selfId?: string): string | null {
   if (!KeyNameSchema.safeParse(name).success) {
-    return "Key name must be 1-40 characters: letters, digits, '-' or '_'.";
+    return "Key name must be 1-40 characters: letters, digits, '-' or '_', and not subscription or inherit.";
   }
   const existing = findKeyByName(state, name);
   return existing && existing.id !== selfId ? `A key named "${name}" already exists.` : null;

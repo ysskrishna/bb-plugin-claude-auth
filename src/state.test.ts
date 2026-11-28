@@ -79,6 +79,15 @@ describe("parseState and serializeState", () => {
   });
 });
 
+describe("reserved key names", () => {
+  it("rejects subscription and inherit in any case", () => {
+    for (const name of ["subscription", "Inherit", "SUBSCRIPTION"]) {
+      expect(addKey(emptyState(), { ...work, name }).ok).toBe(false);
+      expect(renameKey(ok(addKey(emptyState(), work)), "k1", name).ok).toBe(false);
+    }
+  });
+});
+
 describe("addKey", () => {
   it("appends a key without mutating the input", () => {
     const before = emptyState();

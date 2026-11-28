@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { type BbPluginApi, experimental_PluginRpcRefusal as Refusal } from "@get-bb/plugin-sdk";
-import { type CliTarget, parseCli, USAGE } from "./cli-args";
+import { type CliTarget, formatStatus, parseCli, USAGE } from "./cli-args";
 import { rpcContract } from "./contract";
 import { envEntries } from "./env";
 import { proxyToken } from "./proxy-token";
@@ -39,11 +39,8 @@ export default async function plugin(bb: BbPluginApi) {
   });
 
   bb.providers.experimental_contributeEnvHealth("claude-code", async () =>
-    (await hasApiKeyHelper())
-      ? {
-          label: "Claude Auth",
-          statusMessage: "Claude Code settings define apiKeyHelper, so Subscription can never win while it is set.",
-        }
+    (await store.load()).keys.length > 0
+      ? { label: "Claude Auth", statusMessage: "Threads set to a named key authenticate through Claude Auth." }
       : null,
   );
 
@@ -56,7 +53,7 @@ export default async function plugin(bb: BbPluginApi) {
     }),
     addKey: async ({ name, source }) => {
       const id = `k_${randomUUID().replaceAll("-", "").slice(0, 12)}`;
-      if (source.kind === "stored") await store.writeKey(id, source.value.trim());
+      if (source.kind === "stored") await store.writeKey(id, source.value);
       const stored = source.kind === "stored" ? ({ kind: "stored" } as const) : source;
       try {
         return await commit((s) => addKey(s, { id, name, source: stored }));
@@ -98,25 +95,8 @@ export default async function plugin(bb: BbPluginApi) {
       if (typeof parsed === "string") return { exitCode: 1, stderr: parsed };
       const state = await store.load();
       if (parsed.command === "status") {
-        const summary = {
-          global: state.global,
-          keys: state.keys.map((k) => ({ name: k.name, source: k.source.kind })),
-          projects: state.projects,
-          threads: state.threads,
-          keyFailures: keys.failures(),
-        };
-        const named = (c: State["global"]) =>
-          c.kind === "key" ? (state.keys.find((k) => k.id === c.keyId)?.name ?? "?") : c.kind;
-        const lines = [
-          `Global: ${named(state.global)}`,
-          ...Object.entries(state.projects).map(([id, c]) => `Project ${id}: ${named(c)}`),
-          ...Object.entries(state.threads).map(([id, c]) => `Thread ${id}: ${named(c)}`),
-          `Keys: ${state.keys.map((k) => `${k.name} (${k.source.kind})`).join(", ") || "none"}`,
-          ...Object.entries(keys.failures()).map(
-            ([id, f]) => `Key ${state.keys.find((k) => k.id === id)?.name ?? id}: ${f}`,
-          ),
-        ];
-        return { exitCode: 0, stdout: parsed.json ? JSON.stringify(summary) : lines.join("\n") };
+        const text = formatStatus(state, keys.failures(), await hasApiKeyHelper(), parsed.json);
+        return { exitCode: 0, stdout: text };
       }
       const choice = targetChoice(state, parsed.target);
       if (choice === undefined) return { exitCode: 1, stderr: "No key with that name." };

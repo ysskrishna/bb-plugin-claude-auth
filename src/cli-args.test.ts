@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { USAGE, parseCli } from "./cli-args";
+import type { State } from "./state";
+import { formatStatus, parseCli, USAGE } from "./cli-args";
 
 describe("parseCli", () => {
   it("parses status", () => {
@@ -46,5 +47,40 @@ describe("parseCli", () => {
     ]) {
       expect(parseCli(argv)).toBe(USAGE);
     }
+  });
+});
+
+describe("formatStatus", () => {
+  const state: State = {
+    keys: [
+      { id: "k1", name: "work", source: { kind: "stored" } },
+      { id: "k2", name: "personal", source: { kind: "command", command: "echo demo" } },
+    ],
+    global: { kind: "key", keyId: "k1" },
+    projects: { "demo-app": { kind: "subscription" } },
+    threads: { t1: { kind: "key", keyId: "k2" } },
+  };
+
+  it("prints text with names, failures and the apiKeyHelper warning", () => {
+    const text = formatStatus(state, { k2: "command failed" }, true, false);
+    expect(text.split("\n")).toEqual([
+      "Global: work",
+      "Project demo-app: subscription",
+      "Thread t1: personal",
+      "Keys: work (stored), personal (command)",
+      "Key personal: command failed",
+      "Warning: Claude Code settings define apiKeyHelper, so Subscription can never win while it is set.",
+    ]);
+    expect(formatStatus(state, {}, false, false)).not.toContain("Warning");
+  });
+
+  it("prints JSON without commands", () => {
+    const json = JSON.parse(formatStatus(state, { k2: "command failed" }, true, true));
+    expect(json.apiKeyHelper).toBe(true);
+    expect(json.keys).toEqual([
+      { name: "work", source: "stored" },
+      { name: "personal", source: "command" },
+    ]);
+    expect(JSON.stringify(json)).not.toContain("echo demo");
   });
 });
