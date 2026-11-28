@@ -27,6 +27,10 @@
     "server": "./src/server.ts"
   },
   "keywords": ["bb-plugin", "claude-code", "anthropic", "api-key", "subscription", "auth", "billing"],
+  "bbMarketplace": {
+    "category": "agents-and-providers",
+    "screenshots": ["./docs/screenshots/marketplace-overview.png"]
+  },
   "files": ["dist", "src", "!src/**/*.test.*", "app.tsx", "tsconfig.json", "README.md", "LICENSE"],
   "scripts": {
     "prebuild": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
