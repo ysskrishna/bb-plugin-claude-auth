@@ -1,6 +1,6 @@
 /* The composer pill. Colors come from BB's theme tokens, so light and dark follow the host. */
 
-.claude-auth-pill {
+.claude-auth-mode-pill {
   position: relative;
   display: inline-flex;
   flex-shrink: 0;
@@ -16,18 +16,18 @@
   color: var(--muted-foreground);
 }
 
-.claude-auth-pill-menu:hover {
+.claude-auth-mode-pill-menu:hover {
   color: var(--foreground);
   background: var(--accent);
 }
 
-.claude-auth-pill-menu:focus-within {
+.claude-auth-mode-pill-menu:focus-within {
   outline: 2px solid var(--ring);
   outline-offset: 1px;
 }
 
 /* The select covers the pill and is invisible; its picker is the menu. */
-.claude-auth-pill select {
+.claude-auth-mode-pill select {
   position: absolute;
   inset: 0;
   width: 100%;

@@ -19,7 +19,7 @@ describe("forward", () => {
     const out = forwardRequestHeaders(
       new Headers({
         host: "localhost",
-        "x-api-key": "ca1.token",
+        "x-api-key": "cam1.token",
         authorization: "Bearer x",
         "content-length": "5",
         connection: "keep-alive",

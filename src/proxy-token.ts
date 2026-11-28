@@ -1,7 +1,7 @@
-// Proxy tokens: `ca1.<keyId>.<hmac>`, derived from the proxy secret, never stored.
+// Proxy tokens: `cam1.<keyId>.<hmac>`, derived from the proxy secret, never stored.
 import { createHmac, timingSafeEqual } from "node:crypto";
 
-const PREFIX = "ca1";
+const PREFIX = "cam1";
 
 function sign(secret: Buffer, keyId: string): string {
   return createHmac("sha256", secret).update(keyId).digest("base64url");

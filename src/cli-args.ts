@@ -1,4 +1,4 @@
-// `bb claude-auth` arguments parsed into a typed command, and the status output.
+// `bb claude-auth-mode` arguments parsed into a typed command, and the status output.
 import type { Choice, State } from "./state";
 
 export type CliTarget = { kind: "subscription" } | { kind: "inherit" } | { kind: "key"; name: string };
@@ -6,7 +6,7 @@ type CliLevel = { kind: "thread"; id?: string } | { kind: "project"; id: string 
 type CliCommand = { command: "status"; json: boolean } | { command: "use"; target: CliTarget; level: CliLevel };
 
 export const USAGE =
-  "Usage: bb claude-auth status [--json] | use <subscription|inherit|key-name> (--thread [id] | --project <id> | --global)";
+  "Usage: bb claude-auth-mode status [--json] | use <subscription|inherit|key-name> (--thread [id] | --project <id> | --global)";
 
 function parseUse(args: string[]): CliCommand | string {
   const positional: string[] = [];

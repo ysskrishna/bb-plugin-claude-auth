@@ -1,5 +1,5 @@
 {
-  "name": "bb-plugin-claude-auth",
+  "name": "bb-plugin-claude-auth-mode",
   "version": "0.1.0",
   "type": "module",
   "description": "Choose subscription or a named API key per project and per thread for Claude Code.",
@@ -7,18 +7,18 @@
   "author": "YSS Krishna",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ysskrishna/bb-plugin-claude-auth.git"
+    "url": "git+https://github.com/ysskrishna/bb-plugin-claude-auth-mode.git"
   },
-  "homepage": "https://github.com/ysskrishna/bb-plugin-claude-auth#readme",
+  "homepage": "https://github.com/ysskrishna/bb-plugin-claude-auth-mode#readme",
   "bugs": {
-    "url": "https://github.com/ysskrishna/bb-plugin-claude-auth/issues"
+    "url": "https://github.com/ysskrishna/bb-plugin-claude-auth-mode/issues"
   },
   "engines": {
     "bb": ">=0.50.1",
     "bbPluginSdk": ">=0.6.157"
   },
   "bb": {
-    "name": "Claude Auth",
+    "name": "Claude Auth Mode",
     "description": "Choose subscription or a named API key per project and per thread for Claude Code.",
     "branding": {
       "icon": "KeyRound"

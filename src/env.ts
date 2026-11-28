@@ -3,7 +3,7 @@ import type { ExperimentalPluginProviderEnvEntry as EnvEntry } from "@get-bb/plu
 import { resolveChoice } from "./resolve";
 import type { State } from "./state";
 
-const PROXY_PATH = "/api/v1/plugins/claude-auth/http";
+const PROXY_PATH = "/api/v1/plugins/claude-auth-mode/http";
 const LEVELS = { thread: "thread choice", project: "project default", global: "global default" } as const;
 
 export function envEntries(
@@ -16,7 +16,7 @@ export function envEntries(
   const { keyId } = choice;
   const key = state.keys.find((k) => k.id === keyId);
   if (!key) return [];
-  const reason = `Claude Auth: key "${key.name}" (${LEVELS[from]})`;
+  const reason = `Claude Auth Mode: key "${key.name}" (${LEVELS[from]})`;
   return [
     { name: "ANTHROPIC_BASE_URL", value: { serverPath: PROXY_PATH }, reason },
     { name: "ANTHROPIC_API_KEY", value: token(key.id), reason },
