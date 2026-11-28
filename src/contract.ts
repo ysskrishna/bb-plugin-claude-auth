@@ -10,8 +10,6 @@ const NewKeySourceSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("stored"), value: z.string().trim().min(1) }),
 ]);
 
-const empty = z.object({});
-
 export const rpcContract = defineRpcContract({
   getState: {
     input: z.object({ threadId: z.string().optional() }),
