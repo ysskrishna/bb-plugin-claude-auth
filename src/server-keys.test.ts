@@ -1,3 +1,6 @@
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { createKeyReader } from "./server-keys";
 import type { NamedKey } from "./state";
@@ -23,13 +26,14 @@ describe("createKeyReader", () => {
       async () => null,
       () => time,
     );
-    const key = command("k1", 'echo "sk-ant-demo-000 $RANDOM"');
-    const first = await reader.readKey(key);
-    expect(first).toMatchObject({ ok: true });
+    // Each run appends a line, so the printed line count shows how often the command ran.
+    const runs = join(mkdtempSync(join(tmpdir(), "claude-auth-")), "runs");
+    const key = command("k1", `echo x >> '${runs}'; echo " sk-ant-demo-000-$(wc -l < '${runs}' | tr -d ' ') "`);
+    expect(await reader.readKey(key)).toEqual({ ok: true, value: "sk-ant-demo-000-1" });
     time = 4 * 60_000;
-    expect(await reader.readKey(key)).toEqual(first);
+    expect(await reader.readKey(key)).toEqual({ ok: true, value: "sk-ant-demo-000-1" });
     time = 6 * 60_000;
-    expect(await reader.readKey(key)).not.toEqual(first);
+    expect(await reader.readKey(key)).toEqual({ ok: true, value: "sk-ant-demo-000-2" });
   });
 
   it("reports empty output and non-zero exit without the output, and clears on success", async () => {
