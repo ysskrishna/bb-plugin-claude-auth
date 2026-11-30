@@ -48,12 +48,12 @@ bb plugin install claude-auth-mode
 ```
 
 <details>
-<summary><b>Install a specific release from GitHub</b></summary>
+<summary><b>Install from GitHub</b></summary>
 
-Install the stable release from [Releases](https://github.com/ysskrishna/bb-plugin-claude-auth-mode/releases).
+Install the stable release from [Releases](https://github.com/ysskrishna/bb-plugin-claude-auth-mode/releases). Installing with a version range lets `bb plugin update` take new releases and keeps your settings. An exact tag such as `@vX.Y.Z` is pinned and can only be changed by removing the plugin, which deletes its settings.
 
 ```sh
-bb plugin install git:github.com/ysskrishna/bb-plugin-claude-auth-mode@v0.2.0
+bb plugin install 'git:github.com/ysskrishna/bb-plugin-claude-auth-mode@semver:^0.2.0'
 ```
 
 </details>
