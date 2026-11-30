@@ -21,9 +21,11 @@
   background: var(--accent);
 }
 
-.claude-auth-mode-pill-menu:focus-within {
-  outline: 2px solid var(--ring);
-  outline-offset: 1px;
+/* Keyboard focus only, and the ring replaces the border instead of stacking on it. */
+.claude-auth-mode-pill-menu:has(select:focus-visible) {
+  border-color: var(--ring);
+  outline: 1px solid var(--ring);
+  outline-offset: 0;
 }
 
 /* The select covers the pill and is invisible; its picker is the menu. */
