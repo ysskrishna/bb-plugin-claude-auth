@@ -10,7 +10,7 @@ secret handling at the provider boundary. Reuse those.
 Out of scope, do not build: Codex or other providers; `ANTHROPIC_AUTH_TOKEN`,
 gateways, Bedrock, Vertex; usage or cost tracking; automatic fallback on rate
 limits; per-model keys; Profiles integration; key rotation; editing Claude Code
-settings; import or export; a key picker in the new-thread draft; pruning of old
+settings; import or export; pruning of old
 thread entries.
 
 Key values never reach plugin KV, the browser, logs, or a CLI argument. Public

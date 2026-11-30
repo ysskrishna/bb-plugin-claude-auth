@@ -8,7 +8,8 @@ Code.
 - **Per-thread, project, and global choice**: a thread uses its own choice, else
   its project's, else the global default. Subscription is the default.
 - **A pill in the composer** that shows whether the thread bills your
-  subscription or a named key, and where that choice comes from.
+  subscription or a named key, and where that choice comes from. Its menu
+  sets the choice, including in a new-thread draft before the first message.
 - A settings page for keys and defaults, and a `bb claude-auth-mode` command to read
   and change the choice.
 
