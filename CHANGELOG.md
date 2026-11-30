@@ -17,10 +17,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The composer pill no longer shows a doubled border after it is clicked.
 
-### Changed
-
-- Update the plugin SDK to 0.6.205.
-
 ## [0.1.0]
 
 ### Added
