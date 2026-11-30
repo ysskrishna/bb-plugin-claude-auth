@@ -1,7 +1,7 @@
 // Pending billing choices for new-thread drafts, and the decision to adopt one on the first message.
 import type { Choice, State } from "./state";
 
-export interface DispatchFacts {
+interface DispatchFacts {
   providerId: string;
   attempt: string;
   senderThreadId: string | null;
