@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0]
+
 ### Added
 
 - Choose Subscription or a key from the composer pill before the first message of a new thread; the first turn already uses it.
@@ -14,6 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - The composer pill no longer shows a doubled border after it is clicked.
+
+### Changed
+
+- Update the plugin SDK to 0.6.205.
 
 ## [0.1.0]
 

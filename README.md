@@ -53,7 +53,7 @@ bb plugin install claude-auth-mode
 Install the stable release from [Releases](https://github.com/ysskrishna/bb-plugin-claude-auth-mode/releases).
 
 ```sh
-bb plugin install git:github.com/ysskrishna/bb-plugin-claude-auth-mode@v0.1.0
+bb plugin install git:github.com/ysskrishna/bb-plugin-claude-auth-mode@v0.2.0
 ```
 
 </details>
