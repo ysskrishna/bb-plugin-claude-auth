@@ -7,12 +7,13 @@ import { join } from "node:path";
 import { type BbPluginApi, experimental_PluginRpcRefusal as Refusal } from "@get-bb/plugin-sdk";
 import { type CliTarget, formatStatus, parseCli, USAGE } from "./cli-args";
 import { rpcContract } from "./contract";
+import { draftToAdopt, liveDraft } from "./draft";
 import { envEntries } from "./env";
 import { proxyToken } from "./proxy-token";
 import { createKeyReader } from "./server-keys";
 import { registerProxy } from "./server-proxy";
 import { createStore } from "./server-store";
-import { addKey, deleteKey, findKeyByName, type Level, renameKey, setChoice, type State } from "./state";
+import { addKey, type Choice, deleteKey, findKeyByName, type Level, renameKey, setChoice, type State } from "./state";
 
 async function hasApiKeyHelper(): Promise<boolean> {
   try {
@@ -58,12 +59,50 @@ export default async function plugin(bb: BbPluginApi) {
     }
   };
 
+  // Billing choices picked in new-thread drafts, by project. In memory only: a restart drops them.
+  const pendingDrafts = new Map<string, Choice>();
+
+  // Adopt a draft choice as the thread's choice when its first message starts. Never blocks or fails a send.
+  bb.experimental_hooks.on("message.dispatch", async ({ thread, attempt, senderThreadId }) => {
+    try {
+      if (pendingDrafts.size === 0) return { action: "proceed" };
+      const choice = draftToAdopt(await store.load(), pendingDrafts, {
+        providerId: thread.providerId,
+        attempt,
+        senderThreadId,
+        threadStatus: thread.status,
+        threadId: thread.id,
+        projectId: thread.projectId,
+      });
+      if (choice) {
+        const result = await store.update((s) =>
+          s.threads[thread.id] ? { ok: true, state: s } : setChoice(s, { kind: "thread", id: thread.id }, choice),
+        );
+        if (result.ok) pendingDrafts.delete(thread.projectId);
+      }
+    } catch (error) {
+      bb.log.warn(
+        `Could not apply the draft billing choice: ${error instanceof Error ? error.message : String(error)}`,
+      );
+    }
+    return { action: "proceed" };
+  });
+
   bb.rpc.register(rpcContract, {
-    getState: async ({ threadId }) => ({
-      state: await store.load(),
-      threadProjectId: await threadProject(threadId),
-      warnings: { apiKeyHelper: await hasApiKeyHelper(), keyFailures: keys.failures() },
-    }),
+    getState: async ({ threadId, projectId }) => {
+      const state = await store.load();
+      return {
+        state,
+        draftChoice: projectId === undefined ? null : liveDraft(state, pendingDrafts.get(projectId)),
+        threadProjectId: await threadProject(threadId),
+        warnings: { apiKeyHelper: await hasApiKeyHelper(), keyFailures: keys.failures() },
+      };
+    },
+    setDraftChoice: ({ projectId, choice }) => {
+      if (choice) pendingDrafts.set(projectId, choice);
+      else pendingDrafts.delete(projectId);
+      return null;
+    },
     addKey: async ({ name, source }) => {
       const id = `k_${randomUUID().replaceAll("-", "").slice(0, 12)}`;
       if (source.kind === "stored") await store.writeKey(id, source.value);
@@ -79,6 +118,9 @@ export default async function plugin(bb: BbPluginApi) {
     deleteKey: async ({ id }) => {
       const state = await commit((s) => deleteKey(s, id));
       keys.forget(id);
+      for (const [projectId, choice] of pendingDrafts) {
+        if (choice.kind === "key" && choice.keyId === id) pendingDrafts.delete(projectId);
+      }
       await store.deleteKey(id);
       return state;
     },

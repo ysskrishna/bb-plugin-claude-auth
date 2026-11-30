@@ -18,7 +18,7 @@ A [BB](https://getbb.app) plugin that lets each Claude Code thread bill either y
 | --- | --- |
 | **Named API keys** | Add keys by name. A key comes from a command that prints it (runs on the BB server) or is pasted once and stored write-only on the BB server. Key values never reach the browser, logs, or plugin storage. |
 | **Per thread, project, global** | A thread uses its own choice, else its project's, else the global default. Subscription is the default. |
-| **Composer pill** | Shows whether the thread bills your subscription or a named key, and where the choice comes from. Its menu sets the choice for the thread. |
+| **Composer pill** | Shows whether the thread bills your subscription or a named key, and where the choice comes from. Its menu sets the choice for the thread, or in a new-thread draft for its first message. |
 | **Settings page** | Manage keys, the global default, and per-project defaults. Warns when `apiKeyHelper` is set in `~/.claude/settings.json`. |
 | **CLI** | `bb claude-auth-mode status` and `bb claude-auth-mode use` read and change the choice. Keys are managed only in the settings page. |
 
