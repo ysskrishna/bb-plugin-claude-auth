@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-claude-auth-mode",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "description": "Choose subscription or a named API key per project and per thread for Claude Code.",
   "license": "MIT",
